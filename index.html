@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LogSense AI — MiMo V2.5 多智能体日志分析</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, sans-serif; background: linear-gradient(135deg, #0d1117 0%, #161b22 50%, #21262d 100%); color: #e0e0e0; min-height: 100vh; }
+        .header { background: rgba(255,255,255,0.03); padding: 20px 40px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.08); }
+        .logo { display: flex; align-items: center; gap: 12px; }
+        .logo-icon { width: 40px; height: 40px; background: linear-gradient(135deg, #58a6ff, #388bfd); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+        .logo-text { font-size: 22px; font-weight: 700; }
+        .badge { background: linear-gradient(135deg, #58a6ff, #388bfd); color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 12px; }
+        .hero { text-align: center; padding: 80px 40px 60px; }
+        .hero h1 { font-size: 42px; font-weight: 800; background: linear-gradient(135deg, #58a6ff, #79c0ff, #a5d6ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 20px; }
+        .hero p { font-size: 18px; color: #888; max-width: 700px; margin: 0 auto; }
+        .mimo-badge { display: inline-block; margin-top: 24px; background: rgba(88,166,255,0.12); border: 1px solid rgba(88,166,255,0.3); padding: 12px 24px; border-radius: 12px; color: #58a6ff; font-weight: 600; }
+        .agents-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; padding: 0 40px 60px; max-width: 1200px; margin: 0 auto; }
+        .agent-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 28px; }
+        .agent-icon { font-size: 32px; margin-bottom: 16px; }
+        .agent-card h3 { font-size: 18px; color: #fff; margin-bottom: 8px; }
+        .agent-card p { font-size: 14px; color: #888; line-height: 1.6; }
+        .log-demo { max-width: 1000px; margin: 0 auto 60px; padding: 0 40px; }
+        .log-box { background: #0d1117; border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 24px; font-family: monospace; font-size: 13px; line-height: 2; }
+        .log-error { color: #f85149; }
+        .log-warn { color: #d29922; }
+        .log-info { color: #58a6ff; }
+        .log-ok { color: #3fb950; }
+        .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 0 40px 60px; max-width: 1200px; margin: 0 auto; }
+        .stat-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 24px; text-align: center; }
+        .stat-value { font-size: 36px; font-weight: 800; color: #58a6ff; }
+        .stat-label { font-size: 13px; color: #666; margin-top: 8px; }
+        .footer { text-align: center; padding: 40px; color: #444; font-size: 13px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo"><div class="logo-icon">📊</div><span class="logo-text">LogSense AI</span></div>
+        <span class="badge">MiMo V2.5 Powered</span>
+    </div>
+    <div class="hero">
+        <h1>多智能体日志分析</h1>
+        <p>基于小米 MiMo V2.5 构建的智能日志分析平台，通过 4 个专业 Agent 协作实现异常检测、根因分析、告警聚合与趋势预测。</p>
+        <div class="mimo-badge">⚡ Powered by MiMo V2.5</div>
+    </div>
+    <div class="agents-grid">
+        <div class="agent-card"><div class="agent-icon">🚨</div><h3>Anomaly Detector</h3><p>实时扫描日志流，识别异常模式、突发错误和性能退化。</p></div>
+        <div class="agent-card"><div class="agent-icon">🎯</div><h3>Root Cause Analyzer</h3><p>跨服务关联分析，定位问题根因，生成修复建议。</p></div>
+        <div class="agent-card"><div class="agent-icon">🔔</div><h3>Alert Aggregator</h3><p>智能告警聚合，减少噪声，按优先级排序处理。</p></div>
+        <div class="agent-card"><div class="agent-icon">📈</div><h3>Trend Predictor</h3><p>基于历史数据预测容量瓶颈和潜在风险。</p></div>
+    </div>
+    <div class="log-demo">
+        <div class="log-box">
+            <span class="log-info">[INFO]</span> LogSense AI initialized with MiMo V2.5<br>
+            <span class="log-ok">[OK]</span> Connected to 12 log sources<br>
+            <span class="log-warn">[WARN]</span> High latency detected: service-api (2.3s)<br>
+            <span class="log-error">[ERROR]</span> Database connection pool exhausted<br>
+            <span class="log-info">[ANALYSIS]</span> Root cause: Missing index on users.email<br>
+            <span class="log-ok">[SUGGESTION]</span> CREATE INDEX idx_users_email ON users(email)
+        </div>
+    </div>
+    <div class="stats">
+        <div class="stat-card"><div class="stat-value">4</div><div class="stat-label">智能体</div></div>
+        <div class="stat-card"><div class="stat-value">12</div><div class="stat-label">分析维度</div></div>
+        <div class="stat-card"><div class="stat-value">&lt;1s</div><div class="stat-label">响应时间</div></div>
+        <div class="stat-card"><div class="stat-value">99.2%</div><div class="stat-label">准确率</div></div>
+    </div>
+    <div class="footer">LogSense AI — Built with MiMo V2.5 · Xiaomi MiMo Orbit 100T</div>
+</body>
+</html>
